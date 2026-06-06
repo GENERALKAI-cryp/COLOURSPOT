@@ -6,8 +6,8 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model Order {
@@ -16,5 +16,14 @@ model Order {
   phone           String
   serviceSelected String
   details         String?
+  status          String   @default("PENDING")
   createdAt       DateTime @default(now())
+}
+
+model Settings {
+  id        String   @id @default("default")
+  phone     String   @default("+91 9562258658")
+  whatsapp  String   @default("+91 9562258658")
+  email     String   @default("")
+  updatedAt DateTime @updatedAt
 }
